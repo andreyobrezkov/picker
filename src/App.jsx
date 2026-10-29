@@ -1,5 +1,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import Wheel from './components/Wheel.jsx'
+import ChristmasTree from './components/ChristmasTree.jsx'
+import HauntedHouse from './components/HauntedHouse.jsx'
 import SegmentList from './components/SegmentList.jsx'
 import WinnerModal from './components/WinnerModal.jsx'
 import Settings from './components/Settings.jsx'
@@ -7,11 +9,26 @@ import { DEFAULT_PICKER_NAME, parseSegments } from './utils/parseSegments.js'
 import defaultSegments from './utils/defaultSegments.js'
 import { DEFAULT_SPIN_SPEED } from './utils/spinSpeeds.js'
 import { themeById, DEFAULT_THEME } from './utils/themes.js'
+import { SCENES } from './utils/scenes.js'
 import styles from './App.module.css'
 
 const PICKER_STATE_STORAGE_KEY = 'picker:state'
 const LEGACY_SEGMENTS_STORAGE_KEY = 'picker:segments'
 const LEGACY_PICKER_NAME_STORAGE_KEY = 'picker:name'
+const TREE_SCENE_STORAGE_KEY = 'picker:tree-scene'
+
+// Saved choice wins; otherwise October gets the Halloween tree
+function loadTreeScene() {
+  try {
+    const stored = window.localStorage.getItem(TREE_SCENE_STORAGE_KEY)
+    if (SCENES.some(s => s.id === stored)) {
+      return stored
+    }
+  } catch {
+    // Storage unavailable, fall back to the seasonal default
+  }
+  return new Date().getMonth() === 9 ? 'halloween' : 'christmas'
+}
 
 function normalizeStoredSegments(parsed) {
   if (!Array.isArray(parsed)) {
@@ -106,6 +123,7 @@ export default function App() {
   const [winner, setWinner] = useState(null)
   const [error, setError] = useState(null)
   const [dragging, setDragging] = useState(false)
+  const [treeScene, setTreeScene] = useState(loadTreeScene)
 
   // Resolve theme colours — JSON colour wins when present, theme fills the rest
   const resolvedSegments = applyTheme(segments, themeId)
@@ -119,6 +137,14 @@ export default function App() {
       segments,
     }))
   }, [pickerName, removeAfterWin, spinSpeed, segments])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(TREE_SCENE_STORAGE_KEY, treeScene)
+    } catch {
+      // Ignore storage failures, the scene still works for this visit
+    }
+  }, [treeScene])
 
   const handleFile = useCallback(async (file) => {
     if (!file) return
@@ -220,7 +246,7 @@ export default function App() {
       <header className={styles.header}>
         <span className={styles.brand}>{pickerName}</span>
         <nav className={styles.nav}>
-          {['spin', 'settings'].map(p => (
+          {['spin', 'reveal', 'settings'].map(p => (
             <button
               key={p}
               className={page === p ? styles.navActive : styles.navLink}
@@ -256,20 +282,42 @@ export default function App() {
           />
         ) : (
           <div className={styles.grid}>
-            <div className={styles.wheelCol}>
-              <Wheel
-                segments={activeSegments}
-                onResult={handleResult}
-                spinSpeed={spinSpeed}
-                spinRequestId={spinRequestId}
-              />
-              <div className={styles.tagline}>
-                <h1 className={styles.taglineHead}>Spin to Decide</h1>
-                <p className={styles.taglineBody}>
-                  Names, tasks, options — anything goes. Upload a JSON file or edit the list, then spin.
-                </p>
+            {page === 'reveal' ? (
+              <div className={`${styles.wheelCol} ${styles.treeCol} ${treeScene === 'halloween' ? styles.treeColHalloween : ''}`}>
+                <div className={styles.sceneSwitch} role="radiogroup" aria-label="Scene">
+                  {SCENES.map(s => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={treeScene === s.id}
+                      className={treeScene === s.id ? styles.sceneActive : styles.sceneOption}
+                      onClick={() => setTreeScene(s.id)}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+                {treeScene === 'halloween'
+                  ? <HauntedHouse segments={activeSegments} />
+                  : <ChristmasTree segments={activeSegments} />}
               </div>
-            </div>
+            ) : (
+              <div className={styles.wheelCol}>
+                <Wheel
+                  segments={activeSegments}
+                  onResult={handleResult}
+                  spinSpeed={spinSpeed}
+                  spinRequestId={spinRequestId}
+                />
+                <div className={styles.tagline}>
+                  <h1 className={styles.taglineHead}>Spin to Decide</h1>
+                  <p className={styles.taglineBody}>
+                    Names, tasks, options — anything goes. Upload a JSON file or edit the list, then spin.
+                  </p>
+                </div>
+              </div>
+            )}
 
             <div className={styles.configCol}>
               <SegmentList

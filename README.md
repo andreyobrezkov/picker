@@ -7,11 +7,14 @@ Picker is a small React + Vite app for running a spin-the-wheel selection flow. 
 ## What It Does
 
 - Spins a weighted wheel and returns a winner in a modal
+- Offers a `Reveal` page where every enabled segment hides in random order behind an identical spot, and clicking one reveals the segment's photo (or emoji/initials) and name:
+  - Christmas scene: ornaments on a tree that flip over
+  - Halloween scene: windows of a haunted house whose shutters swing open, with ghosts, bats and a moon (default in October; the scene choice is remembered)
 - Imports segments from a JSON file by upload or drag and drop
 - Lets you add segments manually from the configuration panel
 - Lets you toggle an `Edit` mode in the configuration panel to show segment edit and delete actions
 - Supports optional subtitle, emoji, image URL, custom color, and weight per segment
-- Includes switchable wheel color themes
+- Includes switchable wheel color themes, including a Halloween palette
 - Can automatically disable a winner after each spin
 - Persists upload-compatible picker state in local storage
 - Downloads the current picker state as reusable JSON

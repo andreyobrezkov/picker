@@ -188,3 +188,58 @@
     position: static;
   }
 }
+
+/* ── Reveal column — night sky instead of the photo ── */
+.treeCol {
+  justify-content: flex-start;
+  gap: 28px;
+  padding: 24px 32px 32px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, #1d3557 0%, #0b1426 70%);
+  background-color: #0b1426;
+}
+
+.treeColHalloween {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255,120,20,0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 0%, #3a1f5c 0%, #140b22 70%);
+  background-color: #140b22;
+}
+
+.sceneSwitch {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.sceneOption,
+.sceneActive {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: 'Spline Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sceneOption {
+  background: none;
+  color: rgba(255,255,255,0.75);
+}
+
+.sceneOption:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+}
+
+.sceneActive {
+  background: #fff;
+  color: #1b1c19;
+}
