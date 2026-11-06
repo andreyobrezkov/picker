@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react'
 import Wheel from './components/Wheel.jsx'
 import ChristmasTree from './components/ChristmasTree.jsx'
 import HauntedHouse from './components/HauntedHouse.jsx'
+import LotteryMachine from './components/LotteryMachine.jsx'
 import SegmentList from './components/SegmentList.jsx'
 import WinnerModal from './components/WinnerModal.jsx'
 import Settings from './components/Settings.jsx'
@@ -16,6 +17,11 @@ const PICKER_STATE_STORAGE_KEY = 'picker:state'
 const LEGACY_SEGMENTS_STORAGE_KEY = 'picker:segments'
 const LEGACY_PICKER_NAME_STORAGE_KEY = 'picker:name'
 const TREE_SCENE_STORAGE_KEY = 'picker:tree-scene'
+
+const SCENE_BACKGROUNDS = {
+  halloween: styles.treeColHalloween,
+  lottery: styles.treeColLottery,
+}
 
 // Saved choice wins; otherwise October gets the Halloween tree
 function loadTreeScene() {
@@ -283,7 +289,7 @@ export default function App() {
         ) : (
           <div className={styles.grid}>
             {page === 'reveal' ? (
-              <div className={`${styles.wheelCol} ${styles.treeCol} ${treeScene === 'halloween' ? styles.treeColHalloween : ''}`}>
+              <div className={`${styles.wheelCol} ${styles.treeCol} ${SCENE_BACKGROUNDS[treeScene] ?? ''}`}>
                 <div className={styles.sceneSwitch} role="radiogroup" aria-label="Scene">
                   {SCENES.map(s => (
                     <button
@@ -298,9 +304,9 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                {treeScene === 'halloween'
-                  ? <HauntedHouse segments={activeSegments} />
-                  : <ChristmasTree segments={activeSegments} />}
+                {treeScene === 'halloween' && <HauntedHouse segments={activeSegments} />}
+                {treeScene === 'lottery' && <LotteryMachine segments={activeSegments} />}
+                {treeScene === 'christmas' && <ChristmasTree segments={activeSegments} />}
               </div>
             ) : (
               <div className={styles.wheelCol}>

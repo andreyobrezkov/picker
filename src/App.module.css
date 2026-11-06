@@ -207,6 +207,13 @@
   background-color: #140b22;
 }
 
+.treeColLottery {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(201,162,39,0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, #2a1660 0%, #0a0820 70%);
+  background-color: #0a0820;
+}
+
 .sceneSwitch {
   position: relative;
   z-index: 4;
