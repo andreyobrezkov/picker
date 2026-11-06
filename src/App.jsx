@@ -305,7 +305,7 @@ export default function App() {
                   ))}
                 </div>
                 {treeScene === 'halloween' && <HauntedHouse segments={activeSegments} />}
-                {treeScene === 'lottery' && <LotteryMachine segments={activeSegments} />}
+                {treeScene === 'lottery' && <LotteryMachine segments={activeSegments} spinSpeed={spinSpeed} />}
                 {treeScene === 'christmas' && <ChristmasTree segments={activeSegments} />}
               </div>
             ) : (

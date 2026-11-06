@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import useRevealOrder from '../utils/useRevealOrder.js'
 import { SegmentPhoto, RevealFooter } from './RevealParts.jsx'
+import { DEFAULT_SPIN_SPEED, SPIN_SPEED_TIMING } from '../utils/spinSpeeds.js'
 import styles from './LotteryMachine.module.css'
 
 // Drum physics runs in drum units: centre (0, 0), radius 1, y pointing down
@@ -9,8 +10,6 @@ const IDLE_JET = 3.1
 const MIX_JET = 10
 const RESTITUTION = 0.85
 const MAX_SPEED = 3.2
-const MIX_MS = 1500
-const DROP_MS = 900
 
 const BULB_COUNT = 16
 
@@ -94,7 +93,8 @@ function step(balls, r, jet, dt) {
   }
 }
 
-export default function LotteryMachine({ segments }) {
+export default function LotteryMachine({ segments, spinSpeed = DEFAULT_SPIN_SPEED }) {
+  const timing = (SPIN_SPEED_TIMING[spinSpeed] ?? SPIN_SPEED_TIMING[DEFAULT_SPIN_SPEED]).draw
   const { ordered, revealed, revealedCount, reveal, reshuffle } = useRevealOrder(segments)
   const [phase, setPhase] = useState('idle')
   const [droppingId, setDroppingId] = useState(null)
@@ -163,8 +163,8 @@ export default function LotteryMachine({ segments }) {
         setFreshId(picked.id)
         setDroppingId(null)
         setPhase('idle')
-      }, DROP_MS))
-    }, MIX_MS))
+      }, timing.dropMs))
+    }, timing.mixMs))
   }
 
   const reset = () => {
@@ -180,7 +180,7 @@ export default function LotteryMachine({ segments }) {
   const canDraw = phase === 'idle' && inDrum.length > 0
 
   return (
-    <div className={styles.scene}>
+    <div className={styles.scene} style={{ '--land-ms': `${timing.landMs}ms` }}>
       <div className={styles.spotlights} aria-hidden="true">
         <span className={`${styles.beam} ${styles.beamLeft}`} />
         <span className={`${styles.beam} ${styles.beamRight}`} />
@@ -209,7 +209,7 @@ export default function LotteryMachine({ segments }) {
           {dropping && (
             <span
               className={styles.chuteBall}
-              style={{ '--accent': dropping.color, animationDuration: `${DROP_MS}ms` }}
+              style={{ '--accent': dropping.color, animationDuration: `${timing.dropMs}ms` }}
             />
           )}
         </div>
