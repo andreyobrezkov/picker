@@ -12,6 +12,18 @@ function randomBetween(min, max) {
   return min + Math.random() * (max - min)
 }
 
+// True for light segment colours (acid lime, pastels) that need dark label text
+function isBright(color) {
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color ?? '')?.[1]
+  if (!hex) return false
+  const full = hex.length === 3 ? [...hex].map(c => c + c).join('') : hex
+  const [r, g, b] = [0, 2, 4].map(i => {
+    const c = parseInt(full.slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5
+}
+
 function buildArcs(segments) {
   const totalWeight = segments.reduce((s, seg) => s + seg.weight, 0)
   let cursor = 0
@@ -68,10 +80,11 @@ function drawSegmentContent(ctx, seg, midR, r, images) {
 
   const fontSize = Math.max(12, Math.min(16, midR * seg.arc * 0.16))
   ctx.font = `700 ${fontSize}px 'Spline Sans', system-ui, sans-serif`
-  ctx.fillStyle = '#fff'
+  const darkText = isBright(seg.color)
+  ctx.fillStyle = darkText ? '#141414' : '#fff'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.shadowColor = 'rgba(0,0,0,0.45)'
+  ctx.shadowColor = darkText ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)'
   ctx.shadowBlur = 3
 
   const maxWidth = r * 0.42

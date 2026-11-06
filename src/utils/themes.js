@@ -30,6 +30,11 @@ export const themes = [
     colors: ['#e8650f', '#3d2a57', '#ff9f1a', '#1b1424', '#7b3fb5', '#b8460b', '#5c8a2e', '#4a1f6b'],
   },
   {
+    id: 'acid',
+    name: 'Acid',
+    colors: ['#ccff00', '#ff00e6', '#00f0ff', '#ff5e00', '#fff200', '#8f00ff', '#39ff14', '#ff2e88'],
+  },
+  {
     id: 'mono',
     name: 'Mono',
     colors: ['#212529', '#343a40', '#495057', '#6c757d', '#868e96', '#52575c', '#3d4146', '#1a1d20'],
