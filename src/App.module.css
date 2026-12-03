@@ -214,13 +214,22 @@
   background-color: #0a0820;
 }
 
+.treeColCake {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255,143,177,0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, #5a1f4a 0%, #1d0b22 70%);
+  background-color: #1d0b22;
+}
+
 .sceneSwitch {
   position: relative;
   z-index: 4;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   padding: 4px;
-  border-radius: var(--radius-full);
+  border-radius: 20px;
   background: rgba(255,255,255,0.1);
   border: 1px solid rgba(255,255,255,0.2);
 }

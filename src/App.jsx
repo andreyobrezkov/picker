@@ -3,6 +3,7 @@ import Wheel from './components/Wheel.jsx'
 import ChristmasTree from './components/ChristmasTree.jsx'
 import HauntedHouse from './components/HauntedHouse.jsx'
 import LotteryMachine from './components/LotteryMachine.jsx'
+import Cake from './components/Cake.jsx'
 import SegmentList from './components/SegmentList.jsx'
 import WinnerModal from './components/WinnerModal.jsx'
 import Settings from './components/Settings.jsx'
@@ -21,6 +22,7 @@ const TREE_SCENE_STORAGE_KEY = 'picker:tree-scene'
 const SCENE_BACKGROUNDS = {
   halloween: styles.treeColHalloween,
   lottery: styles.treeColLottery,
+  cake: styles.treeColCake,
 }
 
 // Saved choice wins; otherwise October gets the Halloween tree
@@ -306,6 +308,7 @@ export default function App() {
                 </div>
                 {treeScene === 'halloween' && <HauntedHouse segments={activeSegments} />}
                 {treeScene === 'lottery' && <LotteryMachine segments={activeSegments} spinSpeed={spinSpeed} />}
+                {treeScene === 'cake' && <Cake segments={activeSegments} spinSpeed={spinSpeed} />}
                 {treeScene === 'christmas' && <ChristmasTree segments={activeSegments} />}
               </div>
             ) : (
